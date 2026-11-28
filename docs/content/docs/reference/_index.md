@@ -28,3 +28,12 @@ Both Door Lock and Module use the same frame format but with a **different SYNC 
 | CMD      | Command ID                                      |
 | PAYLOAD  | Command-specific data                           |
 | CHECKSUM | `(LEN + CMD + PAYLOAD) & 0xFF`                  |
+
+## Command Convention
+
+A response or acknowledgement is formed by setting the high bit of the
+originating command, i.e. `response = request | 0x80` (e.g. `0x51` → `0xD1`,
+`0x53` → `0xD3`, `0x28` → `0xA8`).
+
+The power-up init handshake is the exception: [`0x05`](0x05) is answered by
+[`0x09`](0x09) (not `0x85`), which is in turn acknowledged by [`0x89`](0x89).
