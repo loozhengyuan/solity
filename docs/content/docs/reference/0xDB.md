@@ -18,7 +18,7 @@ This packet is exclusively emitted by the Door Lock in response to the [`0x5B`](
 | 7     | End Year           | `YEAR - 2000`, e.g. `0x1A` = 2026                   |
 | 8     | End Month          | Month number, e.g. `0x06` = June                    |
 | 9     | End Date           | Day of month, e.g. `0x17` = 23                      |
-| 10    | Unknown            | `0x00`                                              |
+| 10    | Days of Week       | As byte 9 of [`0x29`](../0x29)                      |
 | 11    | Start Hour         | Hour (24h), e.g. `0x08` = 08:00                     |
 | 12    | End Hour           | Hour (24h), e.g. `0x09` = 09:00                     |
 | 13-18 | PIN (ASCII digits) | `0x30 + DIGIT`, e.g. `31 32 33 34 35 36` = `123456` |
@@ -29,4 +29,10 @@ This packet is exclusively emitted by the Door Lock in response to the [`0x5B`](
 
 ```
 FF 48 12 DB 01 01 1A 06 16 1A 06 17 00 08 09 31 32 33 34 35 36 A2
+```
+
+### PIN `123456` in slot 2, valid 2026-01-01 to 2026-01-31, 08:00 to 18:00, Sundays Only
+
+```
+FF 48 12 DB 01 02 1A 01 01 1A 01 1F 01 08 12 31 32 33 34 35 36 96
 ```

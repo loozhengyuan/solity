@@ -41,7 +41,7 @@ Most requests are made because of something done in the App, and most events bec
 | State                                                     | Held by   | Consequence                                                                            |
 | --------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------- |
 | Lock and door state, battery, credentials                 | Door Lock | The App reads it with requests and learns of changes through events.                   |
-| Lock settings                                             | Door Lock | The App writes them. No request that reads them back has been identified.              |
+| Lock settings                                             | Door Lock | The App writes them, and reads the volume and double-lock mode back with `0x5A`.       |
 | Pairing state and the wall clock                          | Module    | The Module stamps its frames with its own clock and keeps its pairing across reboots.  |
 | Lock name, event history, App accounts                    | App       | Renaming or deleting the lock in the App sends nothing to the Door Lock.               |
 

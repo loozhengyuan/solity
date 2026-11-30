@@ -1,6 +1,6 @@
 ---
 title: 0xAE - Start Enrolment Response
-weight: 57
+weight: 58
 ---
 
 This packet is exclusively emitted by the Door Lock in response to the [`0x2E`](../0x2E) packet.

@@ -37,14 +37,14 @@ RX  FF 48 0A D1 01 01 4F 03 03 00 00 00 01 33                  0xD1  Armed, clos
 | 3    | Door      | `0x01` | Closed                                                    |
 | 4    | Battery   | `0x4F` | Displayed by the App as 59%                               |
 | 5    | Flags     | `0x03` | User PINs in slots 1 and 2, no OTP                        |
-| 6-10 | Unknown   |        | `03 00 00 00 01` in every capture                         |
+| 6-10 | Unknown   |        | `03 00 00 00 01` in every capture, except that byte 6 was `0x02` after an RFID card was deleted, until it was enrolled again |
 
 The App does not display the battery byte as a plain percentage. The offset it subtracts depends on the range:
 
 | Raw values checked                                                     | App display |
 | ---------------------------------------------------------------------- | ----------- |
 | `0x0F`, `0x1E`, `0x21`                                                 | Raw - 25    |
-| `0x3D`, `0x3F`, `0x4B`, `0x4E`, `0x4F`, `0x50`, `0x54`, `0x57`, `0x59` | Raw - 20    |
+| `0x3D`, `0x3F`, `0x4B`, `0x4D`, `0x4E`, `0x4F`, `0x50`, `0x54`, `0x57`, `0x59` | Raw - 20 |
 | `0x5A`, `0x5F`, `0x61`                                                 | Raw - 10    |
 | `0xFF`                                                                 | 100%        |
 
@@ -77,4 +77,4 @@ TX  FF FF FF 48 02 30 01 33                                    0x30  Read keys, 
 RX  FF 48 0F B0 01 3F 00 00 00 00 00 00 00 00 00 00 00 00 FF   0xB0  Bank 1
 ```
 
-The `0xB0` responses do not contain the credentials themselves, and what their third byte means is unknown.
+The `0xB0` responses do not contain the credentials themselves, only a bitmap of the numbers in use: RFID cards in bank 0 and fingerprints in bank 1 (see [Fingerprints and RFID Cards](../credentials#fingerprints-and-rfid-cards)).

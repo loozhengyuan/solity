@@ -3,7 +3,7 @@ title: Settings
 weight: 7
 ---
 
-Lock settings are stored in the Door Lock and changed with one request each. No request that reads them back has been identified. [`0x5A`](../../reference/0x5A) is sent whenever the settings screen opens, but whether its response carries these settings is untested. Settings that only concern the App never reach the UART link.
+Lock settings are stored in the Door Lock and changed with one request each. [`0x5A`](../../reference/0x5A), sent whenever the settings screen opens, reads two of them back: its [`0xDA`](../../reference/0xDA) response carries the double-lock mode in byte 3 and the volume in byte 5. Whether it carries the manual locking setting is untested. Settings that only concern the App never reach the UART link.
 
 ## Volume
 
@@ -17,20 +17,35 @@ TX  FF FF FF 48 03 27 00 01 2B           0x27  Muted
 RX  FF 48 02 A7 00 A9                    0xA7  Status 0x00
 ```
 
+The Door Lock beeped when the volume was changed. In a later capture of the real Door Lock, `0xDA` byte 5 read back the level just set all four times:
+
+```
+TX  FF FF FF 48 03 27 00 07 31           0x27  Volume level 6
+RX  FF 48 02 A7 00 A9                    0xA7  Status 0x00
+TX  FF FF FF 48 01 5A 5B                 0x5A  Info request
+RX  FF 48 07 DA 02 00 00 07 02 00 EC     0xDA  Byte 5 = 0x07 (level 6)
+```
+
 ## Double-Lock
 
-[`0x26`](../../reference/0x26) sets the double-lock mode: `0x00` off, `0x01` from inside or `0x02` from outside. The App shows the two modes as separate toggles, but only one mode is sent: turning a toggle off sends `0x00`, and turning one on while the other is on sends only the new mode. From the emulator:
+[`0x26`](../../reference/0x26) sets the double-lock mode: `0x00` off, `0x01` from inside or `0x02` from outside. The App shows the two modes as separate toggles, but only one mode is sent: turning a toggle off sends `0x00`, and turning one on while the other is on sends only the new mode. The Door Lock answers with [`0xA6`](../../reference/0xA6), and `0xDA` byte 3 reads the mode back.
+
+With the real Door Lock armed and the door closed, `0x00` and `0x01` were accepted every time (twice each), and the App reported "inside force locking enabled" and "inside force locking disabled". `0x02` was refused with status `0x01` all four times, and the App reported "Failed to set door lock". Whether the Door Lock accepts `0x02` while disarmed is untested. From the capture, abridged:
 
 ```
-TX  FF FF FF 48 02 26 02 2A              0x26  Double-lock from outside
-RX  FF 48 02 A6 00 A8                    0xA6  Status 0x00 (emulated)
-TX  FF FF FF 48 02 26 00 28              0x26  Off
-RX  FF 48 02 A6 00 A8                    0xA6  Status 0x00 (emulated)
 TX  FF FF FF 48 02 26 01 29              0x26  Double-lock from inside
-RX  FF 48 02 A6 00 A8                    0xA6  Status 0x00 (emulated)
+RX  FF 48 02 A6 00 A8                    0xA6  Status 0x00
+TX  FF FF FF 48 01 5A 5B                 0x5A  Info request
+RX  FF 48 07 DA 02 01 00 02 02 00 E8     0xDA  Byte 3 = 0x01 (from inside)
+TX  FF FF FF 48 02 26 00 28              0x26  Off
+RX  FF 48 02 A6 00 A8                    0xA6  Status 0x00
+TX  FF FF FF 48 01 5A 5B                 0x5A  Info request
+RX  FF 48 07 DA 02 00 00 02 02 00 E7     0xDA  Byte 3 = 0x00 (off)
+TX  FF FF FF 48 02 26 02 2A              0x26  Double-lock from outside
+RX  FF 48 02 A6 01 A9                    0xA6  Status 0x01 (refused)
 ```
 
-This request has not been seen with the real Door Lock, so its response is unknown. The App accepted `0xA6 0x00` from the emulated Door Lock.
+The emulated Door Lock answered `0xA6 0x00` to all three modes, and the App accepted it.
 
 ## Manual Locking
 

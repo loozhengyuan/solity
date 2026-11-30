@@ -53,10 +53,13 @@ TX  FF FF FF 48 0A 05 EA 07 0B 1C 10 37 12 11 01 92                     0x05  St
 
 The Module stamps [`0x05`](../../reference/0x05), [`0x89`](../../reference/0x89), [`0x8A`](../../reference/0x8A) and [`0x64`](../../reference/0x64) with its own wall clock, using the 7-byte [Timestamp](../../reference/#timestamp) encoding. The clock is read each time a frame is sent, so the `0x89` is not an echo of the `0x05`. The Door Lock does not send the time to the Module.
 
-When the Module restarts, its clock goes back to an earlier time:
+When the Module restarts, its clock does not carry on from where it stopped. It goes back to a saved time:
 
-- After a power cycle, it went back to 2026-07-18 11:00:02 every time.
-- After a `0x04` reboot, it went back to 2026-11-28 16:55:18 every time, the timestamp of the last `0x64` before the first such reboot.
+- In one session, it went back to 2026-07-18 11:00:02 after every power cycle.
+- In another, it went back to 2026-11-28 16:55:18 after every `0x04` reboot, the timestamp of the last `0x64` before the first such reboot.
+- In a third, the Module was paired twice while attached to the emulator, each time with the App's `0x64` and the [`0x06`](../../reference/0x06) in the same second. After the first pairing, a `0x04` reboot went back to 2 s after it. After the second, two power cycles of the Module, by then attached to the real Door Lock and 6 min apart, both went back to 2 s after it. An App disconnect `0x64` and a `0x64` with byte 10 set, sent a few seconds after the second pairing, did not change it.
+
+The saved time therefore changes. Because the App connection and the pairing happened in the same second both times, which of them saves the time is unknown. In the third session the saved time was 2 s after the pairing, not the exact timestamp of a `0x64` as in the second.
 
 The clock is corrected when the App connects, presumably by the App over Bluetooth. The Module then re-sends `0x05` stamped with the corrected time, so the Door Lock receives it. From a capture of the real Door Lock, where the `0x64` frames still carry the old time and the `0x05` that follows carries the new one:
 
@@ -69,13 +72,26 @@ RX  FF 48 12 09 01 48 47 44 4C 30 30 30 30 30 30 58 58 58 00 00 00 63   0x09  In
 TX  FF FF FF 48 0A 89 EA 07 06 16 08 0F 2F 11 01 F8                     0x89  Stamped 08:15:47, a fresh read
 ```
 
-With the emulator, after a restart, the `0x05` followed the App's `0x64` within 20 ms instead, and the `0x64` already carried the corrected time. A Door Lock must therefore accept the handshake at any time, not only after `0x0F`.
+In other captures the `0x64` already carried the corrected time and the `0x05` followed it within 20 ms: with the emulator after a restart, and once with the real Door Lock, after a power cycle had left the clock 24 min behind (timestamps replaced with 2026-01-01 10:00:00, timing as captured):
+
+```
+TX  FF FF FF 48 0C 64 EA 07 01 01 0A 00 00 01 00 00 00 6E               0x64  App connected, stamped 2026-01-01 10:00:00
+TX  FF FF FF 48 0A 05 EA 07 01 01 0A 00 00 11 01 1E                     0x05  16 ms later, stamped 10:00:00
+RX  FF 48 12 09 01 48 47 44 4C 30 30 30 30 30 30 58 58 58 00 00 00 63   0x09  Init response
+TX  FF FF FF 48 0A 89 EA 07 01 01 0A 00 00 11 01 A2                     0x89  Acknowledgement
+```
+
+A Door Lock must therefore accept the handshake at any time, not only after `0x0F`. When the App reconnected later in the same capture, twice, with the clock already correct, no `0x05` followed the `0x64`.
 
 ## Clock Request from the Door Lock
 
-The Door Lock can ask for the Module's clock with [`0x0A`](../../reference/0x0A). The Module answers with [`0x8A`](../../reference/0x8A), stamped with its clock, and no handshake follows. What the Door Lock does with the time is unknown. In the one capture of the real Door Lock sending it, it came between the door opening and closing after a visitor PIN unlock:
+The Door Lock asks for the Module's clock with [`0x0A`](../../reference/0x0A). The Module answers with [`0x8A`](../../reference/0x8A), stamped with its clock, and no handshake follows. What the Door Lock does with the time is unknown.
+
+In a 71 min capture of the real Door Lock, 13 requests arrived, and 11 of the 12 gaps between them were 303 s to 313 s, about 5 min 10 s. Two requests came while the App was not connected. The remaining gap, 627 s, spanned a power cycle of the Module. It is about two intervals from the previous request and about one interval (308 s) from the Module's restart, so whether that restart reset the schedule is unknown. After an earlier power cycle in the same capture, the first request came 65 s after the Module powered up.
+
+From an earlier capture of the real Door Lock, during a visitor PIN unlock:
 
 ```
 RX  FF 48 01 0A 0B                                                      0x0A  Clock request
-TX  FF FF FF 48 0A 8A EA 07 06 17 11 15 0A 11 01 E4                     0x8A  Response (+ timestamp)
+TX  FF FF FF 48 0A 8A EA 07 06 17 11 15 0A 11 01 E4                     0x8A  Response, stamped 2026-06-23 17:21:10
 ```
