@@ -1,0 +1,33 @@
+# BSC/1
+# UART 9600 8N1 between the Door Lock and the BL-100 Module, tapped with a logic analyzer
+# L = Door Lock (real), M = Module (real)
+# capture: Saleae Logic at 1 MHz, channel 0 = L, channel 1 = M, about 59 seconds
+# time: analyzer sample clock, microseconds from capture start; marks the falling edge of the start bit
+# bytes decoded from the recorded edges, sampling the middle of each bit
+# split threshold: 2.1 ms between bytes
+# events: Logic timing markers, as note <slug> with the original text in a comment
+4.055245 M FF FF FF 48 01 51 52
+4.067204 L FF 48 0A D1 01 01 5A 03 03 00 00 00 01 3E
+9.954444 M FF FF FF 48 01 51 52
+9.954444 * note tap-members  # Tap Members
+9.966401 L FF 48 0A D1 01 01 5A 03 03 00 00 00 01 3E
+19.053210 M FF FF FF 48 01 51 52
+19.065203 L FF 48 0A D1 01 01 5A 03 03 00 00 00 01 3E
+20.153062 M FF FF FF 48 01 5C 5D
+20.153062 * note tap-edit-user  # Tap Edit User
+20.163913 L FF 48 03 DC 07 00 E6
+30.001725 M FF FF FF 48 02 5B 01 5E
+30.001725 * note tap-user-1-info  # Tap User 1 Info
+30.013961 L FF 48 12 DB 01 01 1A 06 17 1A 06 17 00 11 12 31 31 31 31 31 31 A6
+30.401570 M FF FF FF 48 01 51 52
+30.413672 L FF 48 0A D1 01 01 5A 03 03 00 00 00 01 3E
+39.050495 M FF FF FF 48 01 51 52
+39.062538 L FF 48 0A D1 01 01 5A 03 03 00 00 00 01 3E
+40.400314 M FF FF FF 48 02 5B 02 5F
+40.400314 * note tap-user-2-info  # Tap User 2 Info
+40.412706 L FF 48 12 DB 01 02 1A 06 17 1A 06 17 00 11 12 32 32 32 32 32 32 AD
+49.999009 M FF FF FF 48 01 51 52
+49.999009 * note tap-user-3-info  # Tap User 3 Info
+50.010976 L FF 48 0A D1 01 01 5A 03 03 00 00 00 01 3E
+50.448950 M FF FF FF 48 02 5B 03 60
+50.461313 L FF 48 12 DB 01 03 1A 06 17 1A 06 17 00 11 12 33 33 33 33 33 33 B4

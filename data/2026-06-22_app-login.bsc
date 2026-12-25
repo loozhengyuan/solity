@@ -1,0 +1,15 @@
+# BSC/1
+# UART 9600 8N1 between the Door Lock and the BL-100 Module, tapped with a logic analyzer
+# L = Door Lock (real), M = Module (real)
+# capture: Saleae Logic at 1 MHz, channel 0 = L, channel 1 = M, about 18 seconds
+# time: analyzer sample clock, microseconds from capture start; marks the falling edge of the start bit
+# bytes decoded from the recorded edges, sampling the middle of each bit
+# split threshold: 2.1 ms between bytes
+12.669751 M FF FF FF 48 0C 64 EA 07 02 14 14 22 03 00 01 00 00 B1 FF FF FF 48 0C 64 EA 07 02 14 14 22 03 00 00 00 00 B0
+13.649546 M FF FF FF 48 0A 05 EA 07 06 16 08 0F 2E 11 01 73
+13.669768 L FF 48 12 09 01 41 42 43 44 31 32 33 34 35 36 45 46 47 00 00 00 2D
+13.694929 M FF FF FF 48 0A 89 EA 07 06 16 08 0F 2F 11 01 F8
+13.747376 M FF FF FF 48 01 51 52
+13.759336 L FF 48 0A D1 01 01 43 07 03 00 00 00 01 2B
+14.147401 M FF FF FF 48 01 51 52
+14.159432 L FF 48 0A D1 01 01 43 07 03 00 00 00 01 2B

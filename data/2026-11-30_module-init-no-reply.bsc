@@ -1,0 +1,47 @@
+# BSC/1
+# UART 9600 8N1 between the Door Lock and the BL-100 Module, tapped read-only with one USB serial adapter per line
+# L = Door Lock (real, sent only single 00 bytes during this capture), M = Module (real)
+# capture: raw byte dump of both lines, about 115 seconds from dump start
+# time: host monotonic clock, milliseconds from dump start
+# time marks when the read returning the record's first byte completed, at least one character time after its start bit
+# split threshold: 5 ms between reads
+47.294 M 00
+47.299 L 00
+56.759 M 00
+56.764 L 00
+57.101 M 00
+57.106 L 00
+59.477 M FF FF FF 48 05 0F 11 01 10 01 37
+59.777 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 39 11 01 AC
+60.377 M FF FF FF 48 05 0F 11 01 10 01 37
+60.677 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 3A 11 01 AD
+61.276 M FF FF FF 48 05 0F 11 01 10 01 37
+61.576 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 3B 11 01 AE
+62.176 M FF FF FF 48 05 0F 11 01 10 01 37
+62.476 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2D 00 11 01 74
+63.779 M 00
+63.785 L 00
+86.289 M 00
+86.294 L 00
+88.547 M FF FF FF 48 05 0F 11 01 10 01 37
+88.847 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 39 11 01 AC
+89.447 M FF FF FF 48 05 0F 11 01 10 01 37
+89.747 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 3A 11 01 AD
+90.346 M FF FF FF 48 05 0F 11 01 10 01 37
+90.646 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 3B 11 01 AE
+91.246 M FF FF FF 48 05 0F 11 01 10 01 37
+91.546 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2D 00 11 01 74
+93.981 M 00
+93.987 L 00
+109.819 M 00
+109.825 L 00
+109.873 M 00
+109.880 L 00
+112.247 M FF FF FF 48 05 0F 11 01 10 01 37
+112.546 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 39 11 01 AC
+113.145 M FF FF FF 48 05 0F 11 01 10 01 37
+113.445 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 3A 11 01 AD
+114.045 M FF FF FF 48 05 0F 11 01 10 01 37
+114.346 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2C 3B 11 01 AE
+114.946 M FF FF FF 48 05 0F 11 01 10 01 37
+115.246 M FF FF FF 48 0A 05 EA 07 0B 1E 0C 2D 00 11 01 74
