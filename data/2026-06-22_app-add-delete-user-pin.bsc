@@ -1,0 +1,36 @@
+# BSC/1
+# UART 9600 8N1 between the Door Lock and the BL-100 Module, tapped with a logic analyzer
+# L = Door Lock (real), M = Module (real)
+# capture: Saleae Logic at 1 MHz, channel 0 = L, channel 1 = M, about 35 seconds
+# time: analyzer sample clock, microseconds from capture start; marks the falling edge of the start bit
+# bytes decoded from the recorded edges, sampling the middle of each bit
+# split threshold: 2.1 ms between bytes
+# events: Logic timing markers, as note <slug> with the original text in a comment
+# notes:
+#   Add User PIN
+#   - TYPE: Designated Period Visit
+#   - START: 22 Jun 2026, 0800hrs
+#   - END: 23 Jun 2026, 0900hrs
+#   - PIN: 123456
+1.617757 M FF FF FF 48 11 29 00 1A 06 16 1A 06 17 00 08 09 31 32 33 34 35 36 ED
+1.617757 * note add-user  # Add User
+1.726956 L FF 48 03 A9 00 01 AD
+8.116882 M FF FF FF 48 01 51 52
+8.116882 * note manage-users  # Manage Users
+8.128775 L FF 48 0A D1 01 01 44 07 03 00 00 00 01 2C
+10.516560 M FF FF FF 48 01 5C 5D
+10.516560 * note tap-edit-user  # Tap Edit User
+10.527385 L FF 48 03 DC 01 00 E0
+13.816115 M FF FF FF 48 02 5B 01 5E
+13.816115 * note tap-user-info  # Tap User Info
+13.828469 L FF 48 12 DB 01 01 1A 06 16 1A 06 17 00 08 09 31 32 33 34 35 36 A2
+22.614927 M FF FF FF 48 01 5C 5D
+22.614927 * note edit-user-to-zzz  # Edit User to zzz
+22.625752 L FF 48 03 DC 01 00 E0
+28.164176 M FF FF FF 48 01 51 52
+28.164176 * note delete-user  # Delete User
+28.176158 L FF 48 0A D1 01 01 44 07 03 00 00 00 01 2C
+28.614113 M FF FF FF 48 12 2A 01 76 69 73 69 74 6F 72 70 61 73 73 77 6F 72 64 31 F1
+28.718755 L FF 48 02 AA 00 AC
+31.513726 M FF FF FF 48 01 5C 5D
+31.524590 L FF 48 03 DC 00 00 DF

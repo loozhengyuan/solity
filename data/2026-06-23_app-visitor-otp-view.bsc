@@ -1,0 +1,19 @@
+# BSC/1
+# UART 9600 8N1 between the Door Lock and the BL-100 Module, tapped with a logic analyzer
+# L = Door Lock (real), M = Module (real)
+# capture: Saleae Logic at 1 MHz, channel 0 = L, channel 1 = M, about 13 seconds
+# time: analyzer sample clock, microseconds from capture start; marks the falling edge of the start bit
+# bytes decoded from the recorded edges, sampling the middle of each bit
+# split threshold: 2.1 ms between bytes
+# events: Logic timing markers, as note <slug> with the original text in a comment
+# notes:
+#   PIN 666666
+#   Seems to override all other OTPs as well (share the same user)
+2.706775 M FF FF FF 48 01 51 52
+2.706775 * note tap-keys  # Tap Keys
+2.718820 L FF 48 0A D1 00 00 61 23 03 00 00 00 01 63
+3.106582 M FF FF FF 48 01 51 52
+3.118548 L FF 48 0A D1 00 00 61 23 03 00 00 00 01 63
+10.155766 M FF FF FF 48 03 52 03 06 5E
+10.155766 * note tap-guest-1  # Tap Guest 1
+10.169070 L FF 48 12 D2 03 06 01 1A 06 17 11 1A 06 17 13 36 36 36 36 36 36 C4

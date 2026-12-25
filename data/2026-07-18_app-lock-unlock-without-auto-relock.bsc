@@ -1,0 +1,36 @@
+# BSC/1
+# UART 9600 8N1 between the Door Lock and the BL-100 Module, tapped with a logic analyzer
+# L = Door Lock (real), M = Module (real)
+# capture: Saleae Logic at 1 MHz, channel 0 = L, channel 1 = M, about 38 seconds
+# time: analyzer sample clock, microseconds from capture start; marks the falling edge of the start bit
+# bytes decoded from the recorded edges, sampling the middle of each bit
+# split threshold: 2.1 ms between bytes
+# events: Logic timing markers, as note <slug> with the original text in a comment
+5.921922 M FF FF FF 48 01 51 52
+5.933958 L FF 48 0A D1 01 01 4E 03 03 00 00 00 01 32
+9.960179 * note app-unlock  # App Unlock
+10.021361 M FF FF FF 48 04 21 00 00 07 2C
+10.035137 L FF 48 02 A1 00 A3
+10.721274 M FF FF FF 48 01 51 52
+10.733300 L FF 48 0A D1 00 01 4F 03 03 00 00 00 01 32
+11.060876 L FF 48 04 53 07 00 4F AD
+11.070049 M FF FF FF 48 01 D3 D4
+11.903533 M FF FF FF 48 01 51 52
+11.915635 L FF 48 0A D1 00 01 4F 03 03 00 00 00 01 32
+14.974777 * note door-open  # Door Open
+15.188671 L FF 48 02 63 00 65
+15.195586 M FF FF FF 48 01 E3 E4
+19.989376 * note door-close  # Door Close
+20.168148 L FF 48 02 63 01 66
+20.175062 M FF FF FF 48 01 E3 E4
+24.916383 * note app-lock  # App Lock
+25.019337 M FF FF FF 48 01 22 23
+25.031290 L FF 48 02 A2 00 A4
+25.719250 M FF FF FF 48 01 51 52
+25.731273 L FF 48 0A D1 01 01 4F 03 03 00 00 00 01 33
+25.916458 L FF 48 01 54 55
+25.922158 M FF FF FF 48 01 D4 D5
+26.119123 M FF FF FF 48 01 51 52
+26.131189 L FF 48 0A D1 01 01 4F 03 03 00 00 00 01 33
+31.905717 M FF FF FF 48 01 51 52
+31.917753 L FF 48 0A D1 01 01 4F 03 03 00 00 00 01 33
